@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Μουσική για όλους — Universal Crossover Studio PRO MAX</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            bg: '#06070a',
+                            panel: '#0d0f17',
+                            card: '#141724',
+                            border: '#21263b',
+                            accent: '#00ffcc',
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            acid: '#a3e635',
+                            orange: '#f97316',
+                            gold: '#eab308',
+                            blue: '#3b82f6'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #06070a;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+        }
+        
+        .font-display { font-family: 'Orbitron', sans-serif; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #06070a; }
+        ::-webkit-scrollbar-thumb { background: #21263b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00ffcc; }
+
+        .glow-accent { box-shadow: 0 0 14px rgba(0, 255, 204, 0.45); }
+        .glow-pink { box-shadow: 0 0 14px rgba(236, 72, 153, 0.45); }
+        .glow-acid { box-shadow: 0 0 14px rgba(163, 230, 53, 0.45); }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: #141724;
+            border-radius: 4px;
+            height: 6px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            background: #00ffcc;
+            cursor: pointer;
+            box-shadow: 0 0 8px #00ffcc;
+            transition: all 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+            background: #ffffff;
+        }
+
+        .step-btn {
+            transition: all 0.1s ease;
+            min-height: 2.75rem;
+        }
+        .step-btn.active {
+            background-color: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+            border-color: #ffffff;
+            color: #000;
+            font-weight: bold;
+        }
+        .step-btn.active-acid {
+            background-color: #a3e635;
+            box-shadow: 0 0 10px #a3e635;
+            border-color: #ffffff;
+            color: #000;
+            font-weight: bold;
+        }
+        .step-btn.active-organ {
+            background-color: #f97316;
+            box-shadow: 0 0 10px #f97316;
+            border-color: #ffffff;
+            color: #000;
+            font-weight: bold;
+        }
+        .step-btn.active-blues {
+            background-color: #3b82f6;
+            box-shadow: 0 0 10px #3b82f6;
+            border-color: #ffffff;
+            color: #000;
+            font-weight: bold;
+        }
+        .step-btn.current {
+            border-color: #ec4899 !important;
+            box-shadow: inset 0 0 8px #ec4899, 0 0 8px #ec4899;
+            transform: scale(1.04);
+        }
+
+        .tab-btn.active-tab {
+            background-color: #00ffcc;
+            color: #000;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-2 md:p-4 text-xs md:text-sm">
+
+    <!-- Top Navigation & Master Control Bar -->
+    <header class="max-w-[1700px] w-full mx-auto mb-3 bg-studio-panel p-3 md:p-4 rounded-xl border border-studio-border shadow-2xl flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-studio-accent via-studio-purple to-studio-pink flex items-center justify-center text-black font-extrabold text-2xl font-display shadow-lg glow-accent">
+                <i class="fa-solid fa-music"></i>
+            </div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-black font-display tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-studio-accent via-white to-studio-pink">
+                    ΜΟΥΣΙΚΗ ΓΙΑ ΟΛΟΥΣ <span class="text-[10px] px-2.5 py-0.5 rounded bg-studio-purple/40 text-studio-accent border border-studio-purple">CROSSOVER DAW MAX</span>
+                </h1>
+                <p class="text-[11px] text-gray-400">24 Όργανα & Synthesizers, 24 Genre Presets, Hammond B3, TB-303, Rhodes & Tape FX</p>
+            </div>
+        </div>
+
+        <!-- Master Clock & Controls -->
+        <div class="flex flex-wrap items-center gap-3 bg-studio-bg/90 p-2 rounded-lg border border-studio-border">
+            <div class="flex items-center gap-2 px-2 border-r border-studio-border/80 pr-3">
+                <i class="fa-solid fa-gauge-high text-studio-accent"></i>
+                <span class="font-display font-semibold text-xs text-gray-300">BPM:</span>
+                <span id="bpmDisplay" class="font-display font-bold text-studio-accent text-base w-9 text-right">120</span>
+                <input type="range" id="bpmSlider" min="50" max="180" value="120" class="w-20 md:w-28 accent-studio-accent">
+                <button id="tapTempoBtn" class="px-2 py-1 text-[10px] font-display font-bold bg-studio-card hover:bg-studio-border rounded text-studio-accent border border-studio-border">TAP</button>
+            </div>
+
+            <div class="flex items-center gap-2 border-r border-studio-border/80 pr-3">
+                <span class="font-display text-xs text-gray-400" title="Swing / Groove Shuffle">Swing:</span>
+                <input type="range" id="swingSlider" min="0" max="75" value="15" class="w-16 accent-studio-accent">
+                <span id="swingDisplay" class="font-display text-xs text-studio-accent w-7 text-right">15%</span>
+            </div>
+
+            <div class="flex items-center gap-1 border-r border-studio-border/80 pr-3">
+                <span class="font-display text-xs text-gray-400 mr-1">Steps:</span>
+                <button id="step16Btn" class="px-2.5 py-1 rounded text-[10px] font-display font-bold bg-studio-accent text-black transition">16</button>
+                <button id="step32Btn" class="px-2.5 py-1 rounded text-[10px] font-display font-bold text-gray-400 hover:text-white bg-studio-card border border-studio-border transition">32</button>
+            </div>
+
+            <div class="flex items-center gap-1">
+                <span class="font-display text-xs text-gray-400 mr-1">Bank:</span>
+                <div class="flex gap-1 bg-studio-card p-0.5 rounded border border-studio-border">
+                    <button class="bank-btn px-2 py-0.5 text-[10px] font-display font-bold rounded bg-studio-pink text-white" data-bank="0">A</button>
+                    <button class="bank-btn px-2 py-0.5 text-[10px] font-display font-bold rounded text-gray-400 hover:text-white" data-bank="1">B</button>
+                    <button class="bank-btn px-2 py-0.5 text-[10px] font-display font-bold rounded text-gray-400 hover:text-white" data-bank="2">C</button>
+                    <button class="bank-btn px-2 py-0.5 text-[10px] font-display font-bold rounded text-gray-400 hover:text-white" data-bank="3">D</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Transport & File Tools -->
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="playBtn" class="px-4 py-2 rounded-lg bg-studio-accent text-black font-display font-bold hover:bg-emerald-300 transition flex items-center gap-2 glow-accent text-xs md:text-sm">
+                <i class="fa-solid fa-play"></i> Αναπαραγωγή
+            </button>
+            <button id="stopBtn" class="px-3 py-2 rounded-lg bg-studio-card text-gray-300 hover:text-white border border-studio-border hover:bg-studio-border transition flex items-center gap-1.5 text-xs md:text-sm">
+                <i class="fa-solid fa-stop"></i> Stop
+            </button>
+            <button id="recordBtn" class="px-3 py-2 rounded-lg bg-studio-pink/20 text-studio-pink hover:bg-studio-pink hover:text-white border border-studio-pink/50 transition flex items-center gap-1.5 font-display text-xs md:text-sm">
+                <i class="fa-solid fa-circle text-[10px] animate-pulse"></i> <span id="recBtnText">Εγγραφή Audio</span>
+            </button>
+            <a id="downloadLink" class="hidden px-3 py-2 rounded-lg bg-studio-acid text-black hover:bg-lime-400 font-display font-bold transition flex items-center gap-1.5 text-xs md:text-sm glow-acid">
+                <i class="fa-solid fa-download"></i> Download WAV
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Studio Layout Grid -->
+    <main class="max-w-[1700px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        
+        <!-- Sequencer Section (8 Cols) -->
+        <section class="lg:col-span-8 bg-studio-panel p-3.5 md:p-4 rounded-xl border border-studio-border flex flex-col justify-between shadow-xl">
+            <div>
+                <!-- Sequencer Header Controls -->
+                <div class="flex flex-wrap items-center justify-between pb-3 mb-3 border-b border-studio-border gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-studio-accent"></i>
+                        <h2 class="font-display font-bold text-xs md:text-sm tracking-wider uppercase text-gray-200">24-Channel Crossover Engine</h2>
+                        <span id="bankIndicator" class="text-[10px] font-display bg-studio-pink/20 text-studio-pink px-2 py-0.5 rounded border border-studio-pink/40">BANK A</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Genre Presets Dropdown -->
+                        <div class="flex items-center gap-1 bg-studio-bg px-2 py-1 rounded border border-studio-border">
+                            <i class="fa-solid fa-compact-disc text-studio-purple text-xs"></i>
+                            <label for="presetSelect" class="text-[11px] text-gray-400 font-display">Genre (24):</label>
+                            <select id="presetSelect" class="bg-transparent text-[11px] text-studio-accent font-display focus:outline-none cursor-pointer max-w-[200px]">
+                                <option value="peakTime" class="bg-studio-panel text-white">1. Peak Time Techno (132 BPM)</option>
+                                <option value="industrial" class="bg-studio-panel text-white">2. Dark Industrial House (126 BPM)</option>
+                                <option value="lounge" class="bg-studio-panel text-white">3. Deep Lounge House (118 BPM)</option>
+                                <option value="dubLounge" class="bg-studio-panel text-white">4. Dub Lounge & Chill (115 BPM)</option>
+                                <option value="acidHouse" class="bg-studio-panel text-white">5. Acid Industrial House (124 BPM)</option>
+                                <option value="minimal" class="bg-studio-panel text-white">6. Minimal Tech Lounge (122 BPM)</option>
+                                <option value="jazzy" class="bg-studio-panel text-white">7. Jazzy Soul Lounge (116 BPM)</option>
+                                <option value="ebm" class="bg-studio-panel text-white">8. EBM Industrial Club (140 BPM)</option>
+                                <option value="ambient" class="bg-studio-panel text-white">9. Ambient Lounge Downtempo (95 BPM)</option>
+                                <option value="cyber" class="bg-studio-panel text-white">10. Dark Cyber Industrial (145 BPM)</option>
+                                <option value="afro" class="bg-studio-panel text-white">11. Afro Lounge House (120 BPM)</option>
+                                <option value="reggae" class="bg-studio-panel text-white">12. Classic Reggae Riddim (78 BPM)</option>
+                                <option value="blues" class="bg-studio-panel text-white">13. Chicago Electric Blues (110 BPM)</option>
+                                <option value="dubReggae" class="bg-studio-panel text-white">14. Dub Sound System (72 BPM)</option>
+                                <option value="deltaBlues" class="bg-studio-panel text-white">15. Delta Acoustic Blues (88 BPM)</option>
+                                <option value="fusion" class="bg-studio-panel text-white">16. Reggae Blues Fusion (92 BPM)</option>
+                                <option value="ska" class="bg-studio-panel text-white">17. Ska Bounce (135 BPM)</option>
+                                <option value="slowBlues" class="bg-studio-panel text-white">18. Slow Blues Ballad (60 BPM)</option>
+                                <option value="roots" class="bg-studio-panel text-white">19. Roots Reggae Skank (80 BPM)</option>
+                                <option value="funkyBlues" class="bg-studio-panel text-white">20. Funky Blues Shuffle (112 BPM)</option>
+                                <option value="rocksteady" class="bg-studio-panel text-white">21. Rocksteady Lounge (85 BPM)</option>
+                                <option value="synthwave" class="bg-studio-panel text-white">22. Synthwave Cyberdrive (120 BPM)</option>
+                                <option value="tribal" class="bg-studio-panel text-white">23. Tribal Deep House (123 BPM)</option>
+                                <option value="schranz" class="bg-studio-panel text-white">24. Hard Techno Schranz (155 BPM)</option>
+                                <option value="empty" class="bg-studio-panel text-white">Clear Canvas</option>
+                            </select>
+                        </div>
+
+                        <!-- Pattern Import/Export -->
+                        <button id="exportPatternBtn" class="px-2 py-1 text-[11px] bg-studio-card hover:bg-studio-border rounded text-gray-300 transition flex items-center gap-1 border border-studio-border" title="Εξαγωγή JSON">
+                            <i class="fa-solid fa-file-export text-studio-accent"></i> Export
+                        </button>
+                        <button id="importPatternBtn" class="px-2 py-1 text-[11px] bg-studio-card hover:bg-studio-border rounded text-gray-300 transition flex items-center gap-1 border border-studio-border" title="Εισαγωγή JSON">
+                            <i class="fa-solid fa-file-import text-studio-purple"></i> Import
+                        </button>
+                        <input type="file" id="importFileInput" class="hidden" accept=".json">
+
+                        <!-- Utility Buttons -->
+                        <button id="randomizeBtn" class="px-2 py-1 text-[11px] bg-studio-card hover:bg-studio-purple hover:text-white rounded text-gray-300 transition flex items-center gap-1 border border-studio-border">
+                            <i class="fa-solid fa-dice text-studio-accent"></i> Random
+                        </button>
+                        <button id="clearBtn" class="px-2 py-1 text-[11px] bg-studio-card hover:bg-studio-pink hover:text-white rounded text-gray-300 transition flex items-center gap-1 border border-studio-border">
+                            <i class="fa-solid fa-trash-can text-studio-pink"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step Numbers Header -->
+                <div id="stepHeader" class="grid gap-1 mb-1.5 pl-48 pr-2">
+                    <!-- Javascript populates step numbers -->
+                </div>
+
+                <!-- Sequencer Tracks Grid (24 Sound Channels) -->
+                <div id="tracksContainer" class="space-y-2 max-h-[640px] overflow-y-auto pr-1">
+                    <!-- Generated dynamically -->
+                </div>
+            </div>
+
+            <!-- Bottom Spectrum & Realtime Diagnostics -->
+            <div class="mt-4 bg-studio-bg p-2.5 rounded-lg border border-studio-border flex flex-col md:flex-row items-center gap-3">
+                <div class="w-full md:w-2/3 h-16 bg-black/80 rounded border border-studio-border relative overflow-hidden">
+                    <canvas id="visualizerCanvas" class="w-full h-full block"></canvas>
+                    <span class="absolute top-1 left-2 text-[9px] font-display text-gray-500 uppercase tracking-widest">
+                        Crossover Spectrum Visualizer
+                    </span>
+                </div>
+                <div class="w-full md:w-1/3 text-[11px] text-gray-400 space-y-1">
+                    <div class="flex justify-between border-b border-studio-border/50 pb-0.5">
+                        <span>Engine Status:</span>
+                        <span id="engineStatus" class="text-studio-accent font-display">Έτοιμο</span>
+                    </div>
+                    <div class="flex justify-between border-b border-studio-border/50 pb-0.5">
+                        <span>Εγγραφή Audio:</span>
+                        <span id="recStatus" class="text-gray-400 font-display">Ανενεργή</span>
+                    </div>
+                    <div class="flex justify-between border-b border-studio-border/50 pb-0.5">
+                        <span>Τρέχον Βήμα:</span>
+                        <span id="currentStepDisplay" class="text-studio-pink font-display">1 / 16</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side: Synthesizer & FX Rack (4 Cols) -->
+        <section class="lg:col-span-4 space-y-4">
+            
+            <!-- Navigation Tabs for Rack -->
+            <div class="grid grid-cols-4 bg-studio-panel p-1 rounded-xl border border-studio-border gap-1 font-display text-[11px]">
+                <button id="tabAcidBtn" class="tab-btn py-1.5 rounded-lg active-tab transition text-center truncate">303 Acid</button>
+                <button id="tabOrganBtn" class="tab-btn py-1.5 rounded-lg text-gray-400 hover:text-white transition text-center truncate">Hammond</button>
+                <button id="tabRhodesBtn" class="tab-btn py-1.5 rounded-lg text-gray-400 hover:text-white transition text-center truncate">Rhodes</button>
+                <button id="tabFxBtn" class="tab-btn py-1.5 rounded-lg text-gray-400 hover:text-white transition text-center truncate">Master FX</button>
+            </div>
+
+            <!-- TAB 1: Acid TB-303 Synthesizer Rack -->
+            <div id="tabAcidContent" class="bg-studio-panel p-4 rounded-xl border border-studio-acid/40 shadow-xl space-y-3">
+                <div class="flex items-center justify-between border-b border-studio-border pb-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-wave-square text-studio-acid"></i>
+                        <h3 class="font-display font-bold text-xs uppercase tracking-wider text-studio-acid">TB-303 Acid Synthesizer</h3>
+                    </div>
+                    <span class="text-[9px] bg-studio-acid/20 text-studio-acid px-1.5 py-0.5 rounded font-display">ANALOG VCO</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-studio-bg p-2 rounded border border-studio-border flex flex-col items-center">
+                        <label for="acidCutoff" class="text-[10px] font-display text-gray-300 mb-1">Filter Cutoff</label>
+                        <input type="range" id="acidCutoff" min="100" max="7000" value="2200" class="w-full accent-studio-acid">
+                        <span id="cutoffValue" class="text-[10px] font-display text-studio-acid mt-1">2200 Hz</span>
+                    </div>
+
+                    <div class="bg-studio-bg p-2 rounded border border-studio-border flex flex-col items-center">
+                        <label for="acidRes" class="text-[10px] font-display text-gray-300 mb-1">Resonance (Q)</label>
+                        <input type="range" id="acidRes" min="0" max="28" value="18" class="w-full accent-studio-acid">
+                        <span id="resValue" class="text-[10px] font-display text-studio-acid mt-1">18 dB</span>
+                    </div>
+
+                    <div class="bg-studio-bg p-2 rounded border border-studio-border flex flex-col items-center">
+                        <label for="acidDecay" class="text-[10px] font-display text-gray-300 mb-1">Env Decay</label>
+                        <input type="range" id="acidDecay" min="0.05" max="1.2" step="0.05" value="0.25" class="w-full accent-studio-acid">
+                        <span id="decayValue" class="text-[10px] font-display text-studio-acid mt-1">0.25 s</span>
+                    </div>
+
+                    <div class="bg-studio-bg p-2 rounded border border-studio-border flex flex-col items-center">
+                        <label for="acidAccent" class="text-[10px] font-display text-gray-300 mb-1">Accent Boost</label>
+                        <input type="range" id="acidAccent" min="0" max="100" value="60" class="w-full accent-studio-acid">
+                        <span id="accentValue" class="text-[10px] font-display text-studio-acid mt-1">60%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Hammond B3 Organ Engine -->
+            <div id="tabOrganContent" class="hidden bg-studio-panel p-4 rounded-xl border border-studio-orange/40 shadow-xl space-y-3">
+                <div class="flex items-center justify-between border-b border-studio-border pb-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-keyboard text-studio-orange"></i>
+                        <h3 class="font-display font-bold text-xs uppercase tracking-wider text-studio-orange">Hammond B3 Drawbars</h3>
+                    </div>
+                    <span class="text-[9px] bg-studio-orange/20 text-studio-orange px-1.5 py-0.5 rounded font-display">LESLIE ROTARY</span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-1 text-center bg-studio-bg p-2 rounded border border-studio-border">
+                    <div>
+                        <span class="text-[9px] text-gray-400 font-display block">16' Sub</span>
+                        <input type="range" id="drawbar16" min="0" max="8" value="8" class="w-full accent-studio-orange">
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-gray-400 font-display block">8' Fundamental</span>
+                        <input type="range" id="drawbar8" min="0" max="8" value="8" class="w-full accent-studio-orange">
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-gray-400 font-display block">4' Harm</span>
+                        <input type="range" id="drawbar4" min="0" max="8" value="6" class="w-full accent-studio-orange">
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-gray-400 font-display block">2' High</span>
+                        <input type="range" id="drawbar2" min="0" max="8" value="4" class="w-full accent-studio-orange">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Rhodes 7th Chords Synth -->
+            <div id="tabRhodesContent" class="hidden bg-studio-panel p-4 rounded-xl border border-studio-purple/40 shadow-xl space-y-3">
+                <div class="flex items-center justify-between border-b border-studio-border pb-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-guitar text-studio-purple"></i>
+                        <h3 class="font-display font-bold text-xs uppercase tracking-wider text-studio-purple">Rhodes 7th Chords Engine</h3>
+                    </div>
+                </div>
+
+                <div class="bg-studio-bg p-3 rounded border border-studio-border space-y-2">
+                    <label for="chordModeSelect" class="text-[11px] text-gray-300 font-display block">Chord Voicing Mode:</label>
+                    <select id="chordModeSelect" class="bg-studio-panel text-studio-accent text-xs p-1.5 rounded border border-studio-border w-full">
+                        <option value="min7">Minor 7th (Deep Lounge / House)</option>
+                        <option value="maj7">Major 7th (Jazzy Soul Lounge)</option>
+                        <option value="sus4">Suspended 4th (Ambient Dub)</option>
+                        <option value="min9">Minor 9th (Smooth Velvet Lounge)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- TAB 4: Master FX Rack -->
+            <div id="tabFxContent" class="hidden bg-studio-panel p-4 rounded-xl border border-studio-border shadow-xl space-y-3">
+                <div class="flex items-center justify-between border-b border-studio-border pb-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-studio-pink"></i>
+                        <h3 class="font-display font-bold text-xs uppercase tracking-wider text-gray-200">Master Effects Rack</h3>
+                    </div>
+                </div>
+
+                <div class="bg-studio-bg p-2.5 rounded border border-studio-border space-y-1">
+                    <span class="font-display text-xs text-studio-pink font-semibold">Master Distortion / Drive:</span>
+                    <input type="range" id="masterDrive" min="0" max="100" value="10" class="w-full accent-studio-pink">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-studio-bg p-2 rounded border border-studio-border text-center">
+                        <span class="font-display text-[10px] text-studio-purple">Hall Reverb</span>
+                        <input type="range" id="reverbMix" min="0" max="100" value="25" class="w-full accent-studio-purple">
+                    </div>
+                    <div class="bg-studio-bg p-2 rounded border border-studio-border text-center">
+                        <span class="font-display text-[10px] text-studio-purple">Tape Echo Delay</span>
+                        <input type="range" id="delayMix" min="0" max="100" value="20" class="w-full accent-studio-purple">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dub Siren Trigger Console -->
+            <div class="bg-studio-panel p-3 rounded-xl border border-studio-accent/40 flex items-center justify-between">
+                <div>
+                    <h4 class="font-display font-bold text-xs text-studio-accent"><i class="fa-solid fa-bullhorn mr-1"></i> Reggae Dub Siren</h4>
+                    <p class="text-[10px] text-gray-400">Manual Realtime Sound Trigger</p>
+                </div>
+                <button id="sirenTriggerBtn" class="px-4 py-2 rounded-lg bg-studio-accent text-black font-display font-bold hover:bg-emerald-300 transition glow-accent text-xs">
+                    SIREN BOOST!
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-[1700px] w-full mx-auto mt-4 text-center text-xs text-gray-500 py-2 border-t border-studio-border/40 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© 2026 Μουσική για όλους — Universal Crossover Audio Workstation PRO MAX</p>
+        <p class="text-studio-accent font-display text-[11px]">Genres: Techno • Industrial • Lounge • Dub • Reggae • Blues • Ska • Cyberwave</p>
+    </footer>
+
+    <!-- Web Audio Workstation Core Logic JavaScript -->
+    <script>
+        // --- Web Audio Context & State Initialization ---
+        let audioCtx = null;
+        let isPlaying = false;
+        let currentStep = 0;
+        let totalSteps = 16;
+        let bpm = 120;
+        let swingAmount = 15;
+        let currentBank = 0;
+        let nextNoteTime = 0.0;
+        let timerID = null;
+
+        // Master Audio Node Chain
+        let masterGainNode = null;
+        let masterFilterNode = null;
+        let masterDriveNode = null;
+        let analyserNode = null;
+
+        // Recording Stream
+        let isRecording = false;
+        let recordedPcmBuffersL = [];
+        let recordedPcmBuffersR = [];
+        let scriptProcessorNode = null;
+
+        // 24 Full Sound Channels Definition
+        const TRACK_KEYS = [
+            'kick', 'kickSub', 'hihatClosed', 'hihatOpen', 'snareClap', 'rimshot',
+            'tomLow', 'tomMid', 'timbale', 'shaker', 'rhodesChords', 'hammondOrgan',
+            'bluesGuitar', 'acidBass', 'dubBass', 'acousticChop', 'brassHorns',
+            'synthPad', 'leadSynth', 'vocalVox', 'vinylCrackle', 'dubSiren', 'laserFX', 'crashCymbal'
+        ];
+
+        const TRACK_CONFIG = {
+            kick: { name: 'Techno/House Kick', icon: 'fa-drum', color: 'text-studio-pink', activeClass: 'active' },
+            kickSub: { name: 'Sub Kick Drone', icon: 'fa-water', color: 'text-red-500', activeClass: 'active' },
+            hihatClosed: { name: 'Closed Hi-Hat', icon: 'fa-border-all', color: 'text-studio-accent', activeClass: 'active' },
+            hihatOpen: { name: 'Open Hi-Hat', icon: 'fa-expand', color: 'text-studio-accent', activeClass: 'active' },
+            snareClap: { name: 'Snare / Clap', icon: 'fa-hands-clapping', color: 'text-studio-purple', activeClass: 'active' },
+            rimshot: { name: 'Rimshot / Woodblock', icon: 'fa-square', color: 'text-amber-600', activeClass: 'active' },
+            tomLow: { name: 'Low Tom Perc', icon: 'fa-circle-dot', color: 'text-studio-orange', activeClass: 'active' },
+            tomMid: { name: 'Mid / High Tom', icon: 'fa-circle', color: 'text-studio-orange', activeClass: 'active' },
+            timbale: { name: 'Timbale Hit', icon: 'fa-drum-steelpan', color: 'text-yellow-400', activeClass: 'active' },
+            shaker: { name: 'Shaker / Tambourine', icon: 'fa-compact-disc', color: 'text-emerald-400', activeClass: 'active' },
+            rhodesChords: { name: 'Rhodes 7th Chords', icon: 'fa-guitar', color: 'text-studio-purple', activeClass: 'active' },
+            hammondOrgan: { name: 'Hammond B3 Organ', icon: 'fa-keyboard', color: 'text-studio-orange', activeClass: 'active-organ' },
+            bluesGuitar: { name: 'Blues Lead Guitar', icon: 'fa-guitar', color: 'text-studio-blue', activeClass: 'active-blues' },
+            acidBass: { name: 'Acid 303 Bass', icon: 'fa-wave-square', color: 'text-studio-acid', activeClass: 'active-acid' },
+            dubBass: { name: 'Deep Dub Bass', icon: 'fa-sliders', color: 'text-lime-500', activeClass: 'active' },
+            acousticChop: { name: 'Reggae Guitar Skank', icon: 'fa-music', color: 'text-amber-400', activeClass: 'active' },
+            brassHorns: { name: 'Brass / Horns Trio', icon: 'fa-bullhorn', color: 'text-yellow-500', activeClass: 'active' },
+            synthPad: { name: 'Ambient Synth Pad', icon: 'fa-cloud', color: 'text-cyan-400', activeClass: 'active' },
+            leadSynth: { name: 'Lead Synthesizer', icon: 'fa-bolt', color: 'text-pink-400', activeClass: 'active' },
+            vocalVox: { name: 'Vocal / Vox FX', icon: 'fa-microphone', color: 'text-indigo-400', activeClass: 'active' },
+            vinylCrackle: { name: 'Vinyl Dust Noise', icon: 'fa-record-vinyl', color: 'text-stone-400', activeClass: 'active' },
+            dubSiren: { name: 'Reggae Dub Siren', icon: 'fa-bullhorn', color: 'text-emerald-300', activeClass: 'active' },
+            laserFX: { name: 'FX Laser Sweep', icon: 'fa-wand-magic-sparkles', color: 'text-teal-300', activeClass: 'active' },
+            crashCymbal: { name: 'Impact Crash Cymbal', icon: 'fa-circle-notch', color: 'text-studio-gold', activeClass: 'active' }
+        };
+
+        // Pattern Bank State (4 Banks A/B/C/D)
+        let patternBanks = [{}, {}, {}, {}];
+
+        function initTrackStates() {
+            for (let b = 0; b < 4; b++) {
+                TRACK_KEYS.forEach(key => {
+                    patternBanks[b][key] = {
+                        steps: new Array(64).fill(false),
+                        volume: 0.8,
+                        mute: false,
+                        solo: false
+                    };
+                });
+            }
+        }
+        initTrackStates();
+
+        // 24 Genre Presets Definition
+        const PRESETS = {
+            peakTime: { bpm: 132, kick: [0,4,8,12], hihatClosed: [2,6,10,14], hihatOpen: [4,12], snareClap: [4,12], acidBass: [0,2,3,6,8,10,11,14] },
+            industrial: { bpm: 126, kick: [0,4,8,12], kickSub: [0,2,4,6,8,10,12,14], hihatClosed: [2,6,10,14], acidBass: [0,3,6,9,12] },
+            lounge: { bpm: 118, kick: [0,8], hihatClosed: [2,6,10,14], rhodesChords: [4,12], synthPad: [0] },
+            dubLounge: { bpm: 115, kick: [0,8], dubBass: [0,6,10], rhodesChords: [4,12], vinylCrackle: [0] },
+            acidHouse: { bpm: 124, kick: [0,4,8,12], acidBass: [0,1,2,3,4,6,8,10,12,14], hihatOpen: [4,12] },
+            minimal: { bpm: 122, kick: [0,8], rimshot: [4,12], shaker: [2,6,10,14] },
+            jazzy: { bpm: 116, kick: [0,10], rhodesChords: [3,7,11,15], hammondOrgan: [6,14] },
+            ebm: { bpm: 140, kick: [0,4,8,12], acidBass: [0,2,4,6,8,10,12,14], leadSynth: [2,6,10,14] },
+            ambient: { bpm: 95, synthPad: [0,8], rhodesChords: [4,12], vinylCrackle: [0] },
+            cyber: { bpm: 145, kick: [0,4,8,12], acidBass: [0,1,3,5,7,9,11,13,15] },
+            afro: { bpm: 120, kick: [0,8], timbale: [3,6,11,14], shaker: [0,2,4,6,8,10,12,14] },
+            reggae: { bpm: 78, kick: [6], snareClap: [6], acousticChop: [2,6,10,14], dubBass: [0,4,8,12] },
+            blues: { bpm: 110, kick: [0,8], snareClap: [4,12], bluesGuitar: [2,6,10,14], hammondOrgan: [0,8] },
+            dubReggae: { bpm: 72, kick: [6], dubBass: [0,3,8,11], acousticChop: [2,10], dubSiren: [0] },
+            deltaBlues: { bpm: 88, kick: [0,8], acousticChop: [2,6,10,14], bluesGuitar: [0,4,8,12] },
+            fusion: { bpm: 92, kick: [0,8], acousticChop: [2,10], bluesGuitar: [4,12], rhodesChords: [6,14] },
+            ska: { bpm: 135, kick: [0,4,8,12], acousticChop: [2,6,10,14], brassHorns: [4,12] },
+            slowBlues: { bpm: 60, kick: [0], snareClap: [8], bluesGuitar: [3,9,15], hammondOrgan: [0] },
+            roots: { bpm: 80, kick: [6], acousticChop: [2,6,10,14], dubBass: [0,8] },
+            funkyBlues: { bpm: 112, kick: [0,4,8,12], bluesGuitar: [2,5,8,11], hammondOrgan: [4,12] },
+            rocksteady: { bpm: 85, kick: [0,8], acousticChop: [2,10], brassHorns: [6,14] },
+            synthwave: { bpm: 120, kick: [0,4,8,12], leadSynth: [2,6,10,14], acidBass: [0,8] },
+            tribal: { bpm: 123, kick: [0,8], tomLow: [2,6,10,14], timbale: [4,12] },
+            schranz: { bpm: 155, kick: [0,2,4,6,8,10,12,14], acidBass: [0,1,2,3,4,5,6,7] },
+            empty: { bpm: 120 }
+        };
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+
+                masterGainNode = audioCtx.createGain();
+                masterGainNode.gain.value = 0.8;
+
+                masterDriveNode = audioCtx.createWaveShaper();
+                updateMasterDrive(10);
+
+                masterFilterNode = audioCtx.createBiquadFilter();
+                masterFilterNode.type = 'lowpass';
+                masterFilterNode.frequency.value = 20000;
+
+                analyserNode = audioCtx.createAnalyser();
+                analyserNode.fftSize = 128;
+
+                masterGainNode.connect(masterDriveNode);
+                masterDriveNode.connect(masterFilterNode);
+                masterFilterNode.connect(analyserNode);
+                analyserNode.connect(audioCtx.destination);
+
+                setupVisualizer();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function updateMasterDrive(amount) {
+            if (!masterDriveNode) return;
+            const k = amount;
+            const n_samples = 44100;
+            const curve = new Float32Array(n_samples);
+            const deg = Math.PI / 180;
+            for (let i = 0; i < n_samples; ++i) {
+                let x = (i * 2) / n_samples - 1;
+                curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+            }
+            masterDriveNode.curve = curve;
+        }
+
+        // --- Sound Generators ---
+        function triggerKick(time, vol = 1.0) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.frequency.setValueAtTime(130, time);
+            osc.frequency.exponentialRampToValueAtTime(32, time + 0.09);
+            gain.gain.setValueAtTime(vol * 1.2, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.35);
+            osc.connect(gain); gain.connect(masterGainNode);
+            osc.start(time); osc.stop(time + 0.35);
+        }
+
+        function triggerHiHat(time, isOpen = false, vol = 1.0) {
+            const dur = isOpen ? 0.2 : 0.04;
+            const bufferSize = audioCtx.sampleRate * dur;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = audioCtx.createBufferSource(); noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass'; filter.frequency.setValueAtTime(7000, time);
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(vol * 0.5, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+            noise.connect(filter); filter.connect(gain); gain.connect(masterGainNode);
+            noise.start(time);
+        }
+
+        function triggerSnare(time, vol = 1.0) {
+            const bufferSize = audioCtx.sampleRate * 0.15;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = audioCtx.createBufferSource(); noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass'; filter.frequency.setValueAtTime(1000, time);
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(vol * 0.7, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+            noise.connect(filter); filter.connect(gain); gain.connect(masterGainNode);
+            noise.start(time);
+        }
+
+        function triggerDubSiren(time, vol = 1.0) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(400, time);
+            osc.frequency.linearRampToValueAtTime(800, time + 0.2);
+            osc.frequency.linearRampToValueAtTime(400, time + 0.4);
+            gain.gain.setValueAtTime(vol * 0.6, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.45);
+            osc.connect(gain); gain.connect(masterGainNode);
+            osc.start(time); osc.stop(time + 0.45);
+        }
+
+        function playStepSound(trackKey, time, stepIdx) {
+            const track = patternBanks[currentBank][trackKey];
+            if (track.mute) return;
+            const vol = track.volume;
+            switch (trackKey) {
+                case 'kick': triggerKick(time, vol); break;
+                case 'hihatClosed': triggerHiHat(time, false, vol); break;
+                case 'hihatOpen': triggerHiHat(time, true, vol); break;
+                case 'snareClap': triggerSnare(time, vol); break;
+                case 'dubSiren': triggerDubSiren(time, vol); break;
+                default: triggerKick(time, vol * 0.5); break;
+            }
+        }
+
+        function scheduler() {
+            while (nextNoteTime < audioCtx.currentTime + 0.1) {
+                scheduleStep(currentStep, nextNoteTime);
+                advanceStep();
+            }
+            timerID = setTimeout(scheduler, 25);
+        }
+
+        function scheduleStep(stepIdx, time) {
+            audioCtx && setTimeout(() => { updateVisualStepHighlight(stepIdx); }, (time - audioCtx.currentTime) * 1000);
+            TRACK_KEYS.forEach(key => {
+                if (patternBanks[currentBank][key].steps[stepIdx]) {
+                    playStepSound(key, time, stepIdx);
+                }
+            });
+        }
+
+        function advanceStep() {
+            const secondsPerBeat = 60.0 / bpm;
+            let stepTime = 0.25 * secondsPerBeat;
+            if (currentStep % 2 === 1 && swingAmount > 0) stepTime += (swingAmount / 100) * 0.12 * secondsPerBeat;
+            nextNoteTime += stepTime;
+            currentStep = (currentStep + 1) % totalSteps;
+        }
+
+        function renderSequencerGrid() {
+            const container = document.getElementById('tracksContainer');
+            container.innerHTML = '';
+
+            const header = document.getElementById('stepHeader');
+            header.innerHTML = '';
+            header.style.gridTemplateColumns = `repeat(${totalSteps}, minmax(0, 1fr))`;
+
+            for (let i = 0; i < totalSteps; i++) {
+                const num = document.createElement('div');
+                num.className = `text-center text-[9px] font-display font-semibold ${i % 4 === 0 ? 'text-studio-accent' : 'text-gray-600'}`;
+                num.innerText = i + 1;
+                header.appendChild(num);
+            }
+
+            TRACK_KEYS.forEach(key => {
+                const conf = TRACK_CONFIG[key];
+                const track = patternBanks[currentBank][key];
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-1.5 bg-studio-bg/90 p-1.5 rounded-lg border border-studio-border/60';
+
+                const info = document.createElement('div');
+                info.className = 'w-48 flex-shrink-0 flex items-center justify-between pr-2 border-r border-studio-border/60';
+                info.innerHTML = `
+                    <span class="font-display text-[11px] font-bold ${conf.color} truncate">
+                        <i class="fa-solid ${conf.icon} text-[10px]"></i> ${conf.name}
+                    </span>
+                    <input type="range" class="track-vol w-14 accent-studio-accent" min="0" max="100" value="${track.volume * 100}" data-key="${key}">
+                `;
+
+                // Event listener for volume change
+                info.querySelector('.track-vol').oninput = (e) => {
+                    patternBanks[currentBank][key].volume = parseFloat(e.target.value) / 100;
+                };
+
+                const stepsGrid = document.createElement('div');
+                stepsGrid.className = 'grid gap-1 flex-1';
+                stepsGrid.style.gridTemplateColumns = `repeat(${totalSteps}, minmax(0, 1fr))`;
+
+                for (let s = 0; s < totalSteps; s++) {
+                    const stepBtn = document.createElement('button');
+                    const isActive = track.steps[s];
+                    const isBeatGroup = Math.floor(s / 4) % 2 === 0;
+
+                    stepBtn.className = `step-btn rounded border border-studio-border/80 ${isBeatGroup ? 'bg-studio-card' : 'bg-studio-bg'} ${isActive ? conf.activeClass : ''}`;
+                    stepBtn.dataset.key = key;
+                    stepBtn.dataset.step = s;
+
+                    stepBtn.addEventListener('click', () => {
+                        ensureAudioContext();
+                        track.steps[s] = !track.steps[s];
+                        stepBtn.classList.toggle(conf.activeClass, track.steps[s]);
+                        if (track.steps[s] && !isPlaying) playStepSound(key, audioCtx.currentTime, s);
+                    });
+
+                    stepsGrid.appendChild(stepBtn);
+                }
+
+                row.appendChild(info);
+                row.appendChild(stepsGrid);
+                container.appendChild(row);
+            });
+        }
+
+        function updateVisualStepHighlight(stepIdx) {
+            document.getElementById('currentStepDisplay').innerText = `${stepIdx + 1} / ${totalSteps}`;
+            document.querySelectorAll('.step-btn').forEach(btn => {
+                btn.classList.toggle('current', parseInt(btn.dataset.step) === stepIdx);
+            });
+        }
+
+        function loadPreset(presetKey) {
+            const preset = PRESETS[presetKey];
+            if (!preset) return;
+            if (preset.bpm) {
+                bpm = preset.bpm;
+                document.getElementById('bpmSlider').value = bpm;
+                document.getElementById('bpmDisplay').innerText = bpm;
+            }
+            TRACK_KEYS.forEach(k => {
+                patternBanks[currentBank][k].steps.fill(false);
+                if (preset[k]) preset[k].forEach(sIdx => { if (sIdx < 64) patternBanks[currentBank][k].steps[sIdx] = true; });
+            });
+            renderSequencerGrid();
+        }
+
+        function setupVisualizer() {
+            const canvas = document.getElementById('visualizerCanvas');
+            const ctx = canvas.getContext('2d');
+            function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; }
+            resize(); window.addEventListener('resize', resize);
+
+            const bufferLength = analyserNode.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            function draw() {
+                requestAnimationFrame(draw);
+                analyserNode.getByteTimeDomainData(dataArray);
+                ctx.fillStyle = '#06070a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.lineWidth = 2; ctx.strokeStyle = '#00ffcc'; ctx.beginPath();
+                const sliceWidth = canvas.width / bufferLength;
+                let x = 0;
+                for (let i = 0; i < bufferLength; i++) {
+                    const v = dataArray[i] / 128.0;
+                    const y = v * canvas.height / 2;
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    x += sliceWidth;
+                }
+                ctx.lineTo(canvas.width, canvas.height / 2); ctx.stroke();
+            }
+            draw();
+        }
+
+        // --- Audio Recording (WAV) ---
+        function createWavBlob(samplesL, samplesR, sampleRate) {
+            const numChannels = 2;
+            const totalSamples = samplesL.length;
+            const buffer = new ArrayBuffer(44 + totalSamples * 4);
+            const view = new DataView(buffer);
+            function writeString(off, str) { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); }
+            writeString(0, 'RIFF'); view.setUint32(4, 36 + totalSamples * 4, true); writeString(8, 'WAVE');
+            writeString(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true); view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 4, true); view.setUint16(32, 4, true); view.setUint16(34, 16, true);
+            writeString(36, 'data'); view.setUint32(40, totalSamples * 4, true);
+            let off = 44;
+            for (let i = 0; i < totalSamples; i++) {
+                let sL = Math.max(-1, Math.min(1, samplesL[i])), sR = Math.max(-1, Math.min(1, samplesR[i]));
+                view.setInt16(off, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true); off += 2;
+                view.setInt16(off, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true); off += 2;
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function startAudioRecording() {
+            ensureAudioContext();
+            recordedPcmBuffersL = []; recordedPcmBuffersR = [];
+            scriptProcessorNode = audioCtx.createScriptProcessor(4096, 2, 2);
+            scriptProcessorNode.onaudioprocess = (e) => {
+                if (!isRecording) return;
+                recordedPcmBuffersL.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+                recordedPcmBuffersR.push(new Float32Array(e.inputBuffer.getChannelData(1)));
+            };
+            masterGainNode.connect(scriptProcessorNode); scriptProcessorNode.connect(audioCtx.destination);
+            isRecording = true;
+            document.getElementById('recStatus').innerText = 'Εγγραφή...';
+            document.getElementById('recBtnText').innerText = 'Διακοπή';
+        }
+
+        function stopAudioRecording() {
+            if (!isRecording) return;
+            isRecording = false;
+            if (scriptProcessorNode) { scriptProcessorNode.disconnect(); scriptProcessorNode = null; }
+            document.getElementById('recStatus').innerText = 'Επεξεργασία...';
+            setTimeout(() => {
+                let totalLength = recordedPcmBuffersL.reduce((acc, curr) => acc + curr.length, 0);
+                let mergedL = new Float32Array(totalLength), mergedR = new Float32Array(totalLength), off = 0;
+                for (let i = 0; i < recordedPcmBuffersL.length; i++) {
+                    mergedL.set(recordedPcmBuffersL[i], off); mergedR.set(recordedPcmBuffersR[i], off); off += recordedPcmBuffersL[i].length;
+                }
+                const wavBlob = createWavBlob(mergedL, mergedR, audioCtx.sampleRate);
+                const audioUrl = URL.createObjectURL(wavBlob);
+                const downloadBtn = document.getElementById('downloadLink');
+                downloadBtn.href = audioUrl; downloadBtn.download = `crossover-track-${Date.now()}.wav`;
+                downloadBtn.classList.remove('hidden');
+                document.getElementById('recStatus').innerText = 'Έτοιμο WAV!';
+                document.getElementById('recBtnText').innerText = 'Εγγραφή Audio';
+            }, 200);
+        }
+
+        // --- Event Listeners ---
+        document.getElementById('playBtn').onclick = () => {
+            ensureAudioContext(); if (isPlaying) return;
+            isPlaying = true; currentStep = 0; nextNoteTime = audioCtx.currentTime; scheduler();
+            document.getElementById('engineStatus').innerText = 'Playing';
+        };
+
+        document.getElementById('stopBtn').onclick = () => {
+            isPlaying = false; clearTimeout(timerID); document.getElementById('engineStatus').innerText = 'Stopped';
+        };
+
+        document.getElementById('recordBtn').onclick = () => {
+            if (!isRecording) startAudioRecording(); else stopAudioRecording();
+        };
+
+        document.getElementById('sirenTriggerBtn').onclick = () => {
+            ensureAudioContext(); triggerDubSiren(audioCtx.currentTime, 1.0);
+        };
+
+        document.getElementById('bpmSlider').oninput = (e) => {
+            bpm = parseInt(e.target.value); document.getElementById('bpmDisplay').innerText = bpm;
+        };
+
+        document.getElementById('presetSelect').onchange = (e) => loadPreset(e.target.value);
+
+        // --- Random, Clear, Export & Import Button Handlers ---
+        document.getElementById('randomizeBtn').onclick = () => {
+            TRACK_KEYS.forEach(k => {
+                for (let i = 0; i < totalSteps; i++) {
+                    patternBanks[currentBank][k].steps[i] = Math.random() < 0.25;
+                }
+            });
+            renderSequencerGrid();
+        };
+
+        document.getElementById('clearBtn').onclick = () => {
+            TRACK_KEYS.forEach(k => patternBanks[currentBank][k].steps.fill(false));
+            renderSequencerGrid();
+        };
+
+        document.getElementById('exportPatternBtn').onclick = () => {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(patternBanks));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `crossover-pattern-${Date.now()}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        };
+
+        document.getElementById('importPatternBtn').onclick = () => {
+            document.getElementById('importFileInput').click();
+        };
+
+        document.getElementById('importFileInput').onchange = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    patternBanks = JSON.parse(event.target.result);
+                    renderSequencerGrid();
+                } catch (err) {
+                    alert("Σφάλμα κατά την εισαγωγή του αρχείου JSON.");
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        // Step Counter Toggle Buttons (16, 32)
+        document.getElementById('step16Btn').onclick = () => {
+            totalSteps = 16;
+            document.getElementById('step16Btn').className = 'px-2.5 py-1 rounded text-[10px] font-display font-bold bg-studio-accent text-black transition';
+            document.getElementById('step32Btn').className = 'px-2.5 py-1 rounded text-[10px] font-display font-bold text-gray-400 hover:text-white bg-studio-card border border-studio-border transition';
+            renderSequencerGrid();
+        };
+
+        document.getElementById('step32Btn').onclick = () => {
+            totalSteps = 32;
+            document.getElementById('step32Btn').className = 'px-2.5 py-1 rounded text-[10px] font-display font-bold bg-studio-accent text-black transition';
+            document.getElementById('step16Btn').className = 'px-2.5 py-1 rounded text-[10px] font-display font-bold text-gray-400 hover:text-white bg-studio-card border border-studio-border transition';
+            renderSequencerGrid();
+        };
+
+        // Bank Selectors (A, B, C, D)
+        document.querySelectorAll('.bank-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                currentBank = parseInt(e.target.dataset.bank);
+                document.querySelectorAll('.bank-btn').forEach(b => {
+                    b.className = `bank-btn px-2 py-0.5 text-[10px] font-display font-bold rounded ${parseInt(b.dataset.bank) === currentBank ? 'bg-studio-pink text-white' : 'text-gray-400 hover:text-white'}`;
+                });
+                document.getElementById('bankIndicator').innerText = `BANK ${['A', 'B', 'C', 'D'][currentBank]}`;
+                renderSequencerGrid();
+            };
+        });
+
+        // Tabs Logic
+        const tabs = [
+            { btn: 'tabAcidBtn', content: 'tabAcidContent' },
+            { btn: 'tabOrganBtn', content: 'tabOrganContent' },
+            { btn: 'tabRhodesBtn', content: 'tabRhodesContent' },
+            { btn: 'tabFxBtn', content: 'tabFxContent' }
+        ];
+
+        tabs.forEach(t => {
+            document.getElementById(t.btn).onclick = () => {
+                tabs.forEach(o => {
+                    document.getElementById(o.content).classList.add('hidden');
+                    document.getElementById(o.btn).className = 'tab-btn py-1.5 rounded-lg text-gray-400 hover:text-white transition text-center truncate';
+                });
+                document.getElementById(t.content).classList.remove('hidden');
+                document.getElementById(t.btn).className = 'tab-btn py-1.5 rounded-lg active-tab transition text-center truncate';
+            };
+        });
+
+        window.onload = () => loadPreset('peakTime');
+    </script>
+</body>
+</html>
